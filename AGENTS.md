@@ -52,7 +52,10 @@ releases — there is no compilation or source build step in this repo.
   - `shellcheck` + `shfmt` — shell scripts (config: `.shellcheckrc`,
     `.editorconfig`).
   - `actionlint`, `trufflehog`, `git-diff-check` — workflows, secrets,
-    whitespace.
+    whitespace. `actionlint` runs with `-shellcheck=`, which turns off its
+    shellcheck pass over the `run:` scripts: it would call whatever
+    `shellcheck` is first on `PATH` outside Trunk, and fail when that is not
+    a working binary (for example a mise shim with no version set).
 
 ## Security
 
